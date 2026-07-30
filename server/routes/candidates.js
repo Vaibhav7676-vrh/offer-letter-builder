@@ -5,6 +5,7 @@ import auth from "../middleware/auth.js";
 const router = express.Router();
 
 // Create candidate
+// Create candidate
 router.post("/", auth, async (req, res) => {
   try {
     const {
@@ -13,28 +14,31 @@ router.post("/", auth, async (req, res) => {
       phone,
       designation,
       department,
-      source
+      source,
     } = req.body;
 
     const [result] = await pool.query(
-  `INSERT INTO offers
-   (candidate_id, template_id, generated_html, salary)
-   VALUES (?, ?, ?, ?)`,
-  [
-    candidate_id,
-    template_id,
-    generatedHtml,
-    candidate.salary || 0
-  ]
-);
+      `INSERT INTO candidates
+      (full_name, email, phone, designation, department, source)
+      VALUES (?, ?, ?, ?, ?, ?)`,
+      [
+        full_name,
+        email,
+        phone,
+        designation,
+        department,
+        source,
+      ]
+    );
 
     res.status(201).json({
       message: "Candidate created successfully",
-      candidateId: result.insertId
+      candidateId: result.insertId,
     });
+
   } catch (error) {
     res.status(500).json({
-      message: error.message
+      message: error.message,
     });
   }
 });

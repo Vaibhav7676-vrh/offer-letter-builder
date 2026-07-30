@@ -56,6 +56,16 @@ router.post("/generate", auth, async (req, res) => {
       candidate.department || ""
     );
 
+    generatedHtml = generatedHtml.replace(
+  /{{salary}}/g,
+  "1200000"
+);
+
+generatedHtml = generatedHtml.replace(
+  /{{joining_date}}/g,
+  "2026-06-01"
+);
+
     // Save generated offer
     const [result] = await pool.query(
   `INSERT INTO offers
